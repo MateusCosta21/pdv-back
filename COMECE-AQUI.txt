@@ -1,0 +1,139 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║          🚀 LARAVEL 12 API - SISTEMA PDV                       ║
+║          Comece aqui!                                          ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 INSTALAÇÃO EM 3 PASSOS:
+
+1️⃣  Instalar o projeto
+    $ chmod +x install.sh
+    $ ./install.sh
+
+    ⏱️  Aguarde 5-10 minutos
+
+2️⃣  Popular com dados de exemplo (opcional)
+    $ docker-compose exec app php artisan db:seed
+
+    ✨ Cria usuário: admin@example.com / password123
+
+3️⃣  Acessar
+    🌐 API: http://localhost:8000
+    📖 Swagger: http://localhost:8000/api/documentation
+
+────────────────────────────────────────────────────────────────
+
+📚 DOCUMENTAÇÃO:
+
+• INICIO-RAPIDO.md  → Guia rápido de 5 minutos
+• README.md         → Documentação completa
+• ESTRUTURA.md      → Arquitetura e diagramas
+• api-examples.http → Exemplos de requisições
+
+────────────────────────────────────────────────────────────────
+
+🧪 TESTE RÁPIDO:
+
+1. Login:
+   $ curl -X POST http://localhost:8000/api/login \
+     -H "Content-Type: application/json" \
+     -d '{"email":"admin@example.com","password":"password123"}'
+
+2. Copie o token retornado
+
+3. Liste produtos:
+   $ curl http://localhost:8000/api/products \
+     -H "Authorization: Bearer SEU_TOKEN"
+
+────────────────────────────────────────────────────────────────
+
+🎯 ARQUITETURA:
+
+Request → Controller → Service → Repository → Model → Database
+
+✅ Responsabilidade Única (SRP)
+✅ Laravel Sanctum (Autenticação)
+✅ Swagger (Documentação)
+✅ Docker (PostgreSQL + Redis + Nginx)
+✅ Pronto para Vue.js
+
+────────────────────────────────────────────────────────────────
+
+⚡ COMANDOS ÚTEIS:
+
+$ make help          # Ver todos os comandos
+$ make up            # Subir containers
+$ make down          # Parar containers
+$ make logs          # Ver logs
+$ make fresh-seed    # Resetar e popular banco
+$ make swagger       # Gerar documentação
+
+────────────────────────────────────────────────────────────────
+
+📁 ESTRUTURA PRINCIPAL:
+
+app/
+├── Http/Controllers/Api/  # Controllers (HTTP)
+├── Services/              # Lógica de negócio
+├── Repositories/          # Acesso a dados
+├── Interfaces/            # Contratos
+└── Models/                # Eloquent Models
+
+────────────────────────────────────────────────────────────────
+
+🔗 INTEGRAÇÃO VUE.JS:
+
+CORS já configurado para:
+• http://localhost:3000 (Nuxt)
+• http://localhost:8080 (Vue CLI)
+• http://localhost:5173 (Vite)
+
+Exemplo:
+  const { data } = await axios.post('http://localhost:8000/api/login', {
+    email: 'admin@example.com',
+    password: 'password123'
+  })
+
+  localStorage.setItem('token', data.token)
+
+────────────────────────────────────────────────────────────────
+
+📦 O QUE ESTÁ INCLUÍDO:
+
+✅ Laravel 12
+✅ PHP 8.3
+✅ PostgreSQL 16
+✅ Redis
+✅ Nginx
+✅ Sanctum (Auth API)
+✅ Swagger/OpenAPI
+✅ Exemplo completo de CRUD (Products)
+✅ Seeds com dados de teste
+✅ Arquitetura SRP (Service/Repository/Controller)
+
+────────────────────────────────────────────────────────────────
+
+🆘 PROBLEMAS?
+
+1. Erro de permissão:
+   $ docker-compose exec app chmod -R 775 storage
+
+2. Container não sobe:
+   $ docker-compose down
+   $ docker-compose build --no-cache
+   $ docker-compose up -d
+
+3. Regenerar Swagger:
+   $ docker-compose exec app php artisan l5-swagger:generate
+
+────────────────────────────────────────────────────────────────
+
+🎉 PRONTO PARA COMEÇAR!
+
+1. Execute: ./install.sh
+2. Aguarde a instalação
+3. Acesse: http://localhost:8000/api/documentation
+4. Divirta-se! 🚀
+
+────────────────────────────────────────────────────────────────
